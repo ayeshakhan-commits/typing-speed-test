@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Speed & Accuracy Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Typing Speed & Accuracy Test</h1>
+        <p class="subtitle">Test your WPM, accuracy, and consistency in real time</p>
+      </div>
+
+      <div class="controls">
+        <div class="pill-group" role="group" aria-label="Duration">
+          <button type="button" class="pill" data-time="15">15s</button>
+          <button type="button" class="pill active" data-time="30">30s</button>
+          <button type="button" class="pill" data-time="60">60s</button>
+        </div>
+
+        <select id="difficultySelect" aria-label="Difficulty level">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <button type="button" id="restartBtn" class="btn btn-secondary">Restart</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Live statistics">
+      <div class="stat-card">
+        <span class="stat-label">Time Left</span>
+        <strong id="timerValue" class="stat-value">30s</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">WPM</span>
+        <strong id="wpmValue" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Accuracy</span>
+        <strong id="accuracyValue" class="stat-value">100%</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Errors</span>
+        <strong id="errorsValue" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Best WPM</span>
+        <strong id="bestWpmValue" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <section class="typing-card">
+      <div id="textDisplay" class="text-display" tabindex="0" aria-label="Typing passage"></div>
+      <input
+        type="text"
+        id="hiddenInput"
+        class="hidden-input"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <p class="helper-note">Click the passage or start typing to begin the timer.</p>
+    </section>
+
+    <section id="resultCard" class="result-card hidden" aria-live="polite">
+      <h2>Test Complete</h2>
+      <div class="result-summary">
+        <div><span>Gross WPM</span><strong id="finalWpm">0</strong></div>
+        <div><span>Accuracy</span><strong id="finalAccuracy">0%</strong></div>
+        <div><span>Correct Chars</span><strong id="finalCorrect">0</strong></div>
+        <div><span>Errors</span><strong id="finalErrors">0</strong></div>
+      </div>
+      <button type="button" id="tryAgainBtn" class="btn btn-primary">Try Another Passage</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
